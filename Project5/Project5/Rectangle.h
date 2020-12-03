@@ -18,11 +18,13 @@ namespace myShapes
 		// There's a need only for the top left corner 
 		Rectangle(const Point& a, double length, double width, const std::string& type, const std::string& name);
 		virtual ~Rectangle();
-
+		virtual void move(const Point& other);
+		virtual double getArea() const;
+		virtual double getPerimeter() const;
 		//override functions if need (virtual + pure virtual)
 	private:
 		double _length;
 		double _width;
-		Point _rectangle;
+
 	};
 }

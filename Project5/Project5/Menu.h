@@ -1,11 +1,14 @@
 #pragma once
-#include <vector>
-#include<iostream>
+#include "Polygon.h"
+
 #include "Shape.h"
 #include "Canvas.h"
 #include "Circle.h"
 #include "Arrow.h"
-#include "Polygon.h"
+#include "Triangle.h"
+#include "Rectangle.h"
+#include <vector>
+#include<iostream>
 
 
 
@@ -19,11 +22,17 @@ public:
 	void new_shape();
 	void new_circle();
 	void new_arrow();
-
-	// more functions..
+	void new_triangle();
+	void new_rectangle();
+	void modify();
+	void to_move(int option);
+	// more functions..;
 
 private: 
 	Canvas _canvas;
-	//Circle _circle;
+	
+	std::vector<Shape*> _shapes;
+	
+
 };
 

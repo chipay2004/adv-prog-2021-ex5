@@ -1,12 +1,14 @@
+#pragma once
 #include "Arrow.h"
 
 
 
 Arrow::Arrow(const Point& a, const Point& b, const std::string& type, const std::string& name):Shape(name,type)
-{	
-	this->_points[0] = a;
-	this->_points[1] = b;
-	
+{
+	this->_points.push_back(a);
+	this->_points.push_back(b);
+
+
 }
 void Arrow::draw(const Canvas& canvas)
 {

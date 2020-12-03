@@ -14,6 +14,13 @@ Point::Point(const Point& other)
 	this->_y = other.getY();
 }
 
+Point::Point()
+{
+	this->_x = 0;
+	this->_y = 0;
+}
+
+
 Point::~Point()
 {
 	;
@@ -51,10 +58,5 @@ double Point::distance(const Point& other) const
 }
 
 
-Point::Point()
-{
-	this->_x = 0;
-	this->_y = 0;
-}
 
 

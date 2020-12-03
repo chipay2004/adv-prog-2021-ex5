@@ -1,4 +1,5 @@
 #include "Polygon.h"
+#include "Point.h"
 #include <string>
 
 class Triangle : public Polygon
@@ -10,6 +11,8 @@ public:
 	void draw(const Canvas& canvas);
 
 	void clearDraw(const Canvas& canvas);
-
+	virtual double getArea() const;
+	virtual double getPerimeter() const;
+	virtual void move(const Point& other);
 	// override functions if need (virtual + pure virtual)
 };
