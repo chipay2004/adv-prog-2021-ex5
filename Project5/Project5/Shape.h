@@ -20,7 +20,7 @@ public:
 
 	virtual void clearDraw(const Canvas& canvas) = 0;
 
-private:
+protected:
 	std::string _name;
 	std::string _type;
 };

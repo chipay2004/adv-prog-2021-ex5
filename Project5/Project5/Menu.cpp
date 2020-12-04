@@ -99,6 +99,8 @@ void Menu::new_circle()
 	
 	//this->_shapes.push_back(center);
 	this->_shapes.push_back(&_circle);
+	this->_shapes_name.push_back(this->_shapes[0]->getName());
+	this->_shapes_types.push_back(this->_shapes[0]->getType());
 	_circle.draw(this->_canvas);
 }
 
@@ -232,30 +234,31 @@ void Menu::new_rectangle()
 
 void Menu::modify()
 {
-	int i;
-	int option =-1;
+	unsigned int i;
+	int option = -1;
 	int optionToShape = -1;
-	if (!this->_shapes.size())
-		system("pause");
-	while (option<0 || option>i)
+
+	if (this->_shapes.size())
 	{
-		for (i = 0; i < this->_shapes.size(); i++)
+		while (option < 0 || option > i)
 		{
-			std::cout << "Enter " << i << " for " << this->_shapes[i]->getName() << "(" << this->_shapes[i]->getType() << ")" << std::endl;
+			for (i = 0; i < (this->_shapes.size()); i++)
+			{
+				std::cout << "Enter " << i << " for " <<this->_shapes[i]->getName()<< "(" << this->_shapes[i]->getType() << ")" << std::endl;
+			}
+			std::cin >> option;
+			getchar();
+			system("CLS");
 		}
-		std::cin >> option;
-		getchar();
-		system("CLS");
-	}
-	while (optionToShape < 0 || optionToShape > 2)
-	{
-		std::cout << "Enter 0 to move the shape\nEnter 1 to get its details.\nEnter 2 to remove the shape." << std::endl;
-		std::cin >> optionToShape;
-		getchar();
-		system("CLS");
-	}
-	switch (optionToShape)
-	{
+		while (optionToShape < 0 || optionToShape > 2)
+		{
+			std::cout << "Enter 0 to move the shape\nEnter 1 to get its details.\nEnter 2 to remove the shape." << std::endl;
+			std::cin >> optionToShape;
+			getchar();
+			system("CLS");
+		}
+		switch (optionToShape)
+		{
 		case 0:
 			system("CLS");
 			to_move(option);
@@ -266,9 +269,13 @@ void Menu::modify()
 			break;
 		case 2:
 			this->_shapes[option]->clearDraw(this->_canvas);
-			this->_shapes.erase(this->_shapes.begin() + option-1);
+			this->_shapes.erase(this->_shapes.begin() + option - 1);
 			break;
+		}
 	}
+		system("CLS");
+		
+	
 	
 
 

@@ -30,7 +30,8 @@ public:
 
 private: 
 	Canvas _canvas;
-	
+	std::vector<std::string> _shapes_name;
+	std::vector<std::string> _shapes_types;
 	std::vector<Shape*> _shapes;
 	
 
