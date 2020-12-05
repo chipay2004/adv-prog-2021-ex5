@@ -3,8 +3,9 @@
 
 void main()
 {
+
+	Menu* to_run =new Menu;
 	int option = 0;
-	Menu to_run();
 	while (option != 3)
 	{
 		std::cout << "Enter 0 to add a new shape." << std::endl;
@@ -16,15 +17,15 @@ void main()
 		{
 		case 0:
 			system("CLS");
-			new_shape();
+			to_run ->new_shape();
 			break;
 		case 1:
 			system("CLS");
-			modify();
+			to_run->modify();
 			break;
 		case 2:
+			to_run->remove_shapes();
 			system("CLS");
-
 			break;
 		case 3:
 			system("CLS");
@@ -32,7 +33,6 @@ void main()
 		}
 		system("CLS");
 	}
-	
 	
 	
 }

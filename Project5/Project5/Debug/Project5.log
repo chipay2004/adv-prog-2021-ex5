@@ -1,7 +1,12 @@
-﻿  main.cpp
+﻿  Menu.cpp
+C:\Users\yanir\ex5\Project5\Project5\Rectangle.h(10,27): warning C4584: 'myShapes::Rectangle': base-class 'Shape' is already a base-class of 'Polygon'
+C:\Users\yanir\ex5\Project5\Project5\Shape.h(8): message : see declaration of 'Shape'
+C:\Users\yanir\ex5\Project5\Project5\Polygon.h(7): message : see declaration of 'Polygon'
+C:\Users\yanir\ex5\Project5\Project5\Menu.cpp(214,31): warning C4018: '>': signed/unsigned mismatch
+  main.cpp
 C:\Users\yanir\ex5\Project5\Project5\Rectangle.h(10,27): warning C4584: 'myShapes::Rectangle': base-class 'Shape' is already a base-class of 'Polygon'
 C:\Users\yanir\ex5\Project5\Project5\Shape.h(8): message : see declaration of 'Shape'
 C:\Users\yanir\ex5\Project5\Project5\Polygon.h(7): message : see declaration of 'Polygon'
 C:\Users\yanir\ex5\Project5\Project5\main.cpp(5,1): warning C4326: return type of 'main' should be 'int' instead of 'void'
-C:\Users\yanir\ex5\Project5\Project5\main.cpp(6,7): warning C4930: 'Menu to_run(void)': prototyped function not called (was a variable definition intended?)
+  Generating Code...
   Project5.vcxproj -> C:\Users\yanir\ex5\Project5\Debug\Project5.exe

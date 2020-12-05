@@ -26,14 +26,16 @@ public:
 	void new_rectangle();
 	void modify();
 	void to_move(int option);
+	
+	void remove_shapes();
 	// more functions..;
 
 private: 
 	Canvas _canvas;
+	
 	std::vector<std::string> _shapes_name;
 	std::vector<std::string> _shapes_types;
 	std::vector<Shape*> _shapes;
 	
 
 };
-

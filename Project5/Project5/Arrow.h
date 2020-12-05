@@ -12,7 +12,7 @@ public:
 	virtual void move(const Point& other);
 	virtual double getArea() const;
 	virtual double getPerimeter() const;
-	
+
 
 private:
 	std::vector<Point> _points;

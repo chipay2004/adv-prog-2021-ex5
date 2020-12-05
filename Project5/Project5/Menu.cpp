@@ -9,35 +9,7 @@
 
 Menu::Menu() 
 {
-	int option = 0;
-	
-	while (option != 3)
-	{
-		std::cout << "Enter 0 to add a new shape." << std::endl;
-		std::cout << "Enter 1 to modify or get information from a current shape." << std::endl;
-		std::cout << "Enter 2 to delete all of the shapes." << std::endl;
-		std::cout << "Enter 3 to exit." << std::endl;
-		std::cin >> option;
-		switch (option)
-		{
-			case 0:
-				system("CLS");
-				new_shape();
-				break;
-			case 1:
-				system("CLS");
-				modify();
-				break;
-			case 2:
-				system("CLS");
-
-				break;
-			case 3:
-				system("CLS");
-				break;
-		}
-		system("CLS");
-	}
+	//this->_center()
 
 }
 
@@ -94,23 +66,21 @@ void Menu::new_circle()
 	getchar();
 	std::cout << "Please enter the name of the shape:" << std::endl;
 	std::getline(std::cin, name);
-	Point center(x, y);
-	Circle _circle(center, radius, CIRCLE, name);
-	
-	//this->_shapes.push_back(center);
+	static Point _cetner(x, y);
+	static Circle _circle(_cetner, radius, CIRCLE, name);
 	this->_shapes.push_back(&_circle);
-	this->_shapes_name.push_back(this->_shapes[0]->getName());
-	this->_shapes_types.push_back(this->_shapes[0]->getType());
-	_circle.draw(this->_canvas);
+	
+	(_circle).draw(this->_canvas);
 }
 
 void Menu::new_arrow()
 {
-	double x1=0;
-	double x2=0;
-	double y1=0;
-	double y2=0;
 	
+	double x1 = 0;
+	double x2 = 0;
+	double y1 = 0;
+	double y2 = 0;
+
 	std::string name;
 	std::cout << "Enter the X of point number: 1:" << std::endl;
 	std::cin >> x1;
@@ -131,13 +101,12 @@ void Menu::new_arrow()
 	getchar();
 	std::cout << "Please enter the name of the shape:" << std::endl;
 	std::getline(std::cin, name);
-	Point a(x1, y1);
-	Point b(x2, y2);
-	Arrow _arrow(a,b, ARROW, name);
-	
+	static Point a(x1, y1);
+	static Point b(x2, y2);
+	static Arrow _arrow(a, b, ARROW, name);
 	this->_shapes.push_back(&_arrow);
-	_arrow.draw(this->_canvas);
 
+	_arrow.draw(this->_canvas);
 
 }
 
@@ -180,10 +149,10 @@ void Menu::new_triangle()
 
 	std::cout << "Please enter the name of the shape:" << std::endl;
 	std::getline(std::cin, name);
-	Point a(x1, y1);
-	Point b(x2, y2);
-	Point c(x3, y3);
-	Triangle _triangle(a,b,c, TRIANGLE, name);
+	static	Point a(x1, y1);
+	static Point b(x2, y2);
+	static Point c(x3, y3);
+	static Triangle _triangle(a,b,c, TRIANGLE, name);
 	if ((x1 == x2 && x1 == x3) || (y1 == y2 && y1 == y3))
 	{
 		std::cout << "The points entered create a line." << std::endl;
@@ -221,9 +190,9 @@ void Menu::new_rectangle()
 
 	std::cout << "Please enter the name of the shape:" << std::endl;
 	std::getline(std::cin, name);
-	Point a(x, y);
+	static Point a(x, y);
 
-	myShapes::Rectangle rec(a, length,  width, RECTANGLE, name);
+	static myShapes::Rectangle rec(a, length,  width, RECTANGLE, name);
 	
 	this->_shapes.push_back(&rec);
 	rec.draw(this->_canvas);
@@ -237,14 +206,16 @@ void Menu::modify()
 	unsigned int i;
 	int option = -1;
 	int optionToShape = -1;
-
+	//std::vector<Shape>& some = (this->_shapes)[i];
+	//std::c
+	//this->_
 	if (this->_shapes.size())
 	{
 		while (option < 0 || option > i)
 		{
 			for (i = 0; i < (this->_shapes.size()); i++)
 			{
-				std::cout << "Enter " << i << " for " <<this->_shapes[i]->getName()<< "(" << this->_shapes[i]->getType() << ")" << std::endl;
+				std::cout << "Enter " << i << " for " << this->_shapes.at(i)->getType() <<"(" << this->_shapes.at(i)->getName() << ")" << std::endl;
 			}
 			std::cin >> option;
 			getchar();
@@ -264,12 +235,12 @@ void Menu::modify()
 			to_move(option);
 			break;
 		case 1:
-			this->_shapes[option]->printDetails();
+			this->_shapes.at(option)->printDetails();
 			system("pause");
 			break;
 		case 2:
 			this->_shapes[option]->clearDraw(this->_canvas);
-			this->_shapes.erase(this->_shapes.begin() + option - 1);
+			this->_shapes.erase(this->_shapes.begin() + option);
 			break;
 		}
 	}
@@ -292,16 +263,19 @@ void Menu::to_move(int option)
 	std::cin >> y;
 	y = fabs(y);
 	Point a(x, y);
-	this->_shapes[option]->clearDraw(this->_canvas);
-	this->_shapes[option]->move(a);
-	this->_shapes[option]->draw(this->_canvas);
+	this->_shapes.at(option)->clearDraw(this->_canvas);
+	
+	this->_shapes.at(option)->move(a);
+	this->_shapes.at(option)->draw(this->_canvas);
 }
 
-
-
-
-
-
-
-
-
+void Menu::remove_shapes()
+{
+	int i=0 ;
+	while (!this->_shapes.empty())
+	{
+		this->_shapes[i]->clearDraw(this->_canvas);
+		this->_shapes.pop_back();
+		i++;
+	}
+}

@@ -17,10 +17,11 @@ public:
 	void printDetails() const;
 	std::string getType() const;
 	std::string getName() const;
-
+	
 	virtual void clearDraw(const Canvas& canvas) = 0;
 
 protected:
 	std::string _name;
 	std::string _type;
+	std::vector<Shape*> _shapes;
 };
